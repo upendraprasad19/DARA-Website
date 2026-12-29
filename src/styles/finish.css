@@ -1,0 +1,124 @@
+/* Let the photographed clinic light take over from the dark lab. */
+#stage #visual #shade {
+  opacity: calc(1 - var(--daylight, 0) * 0.99);
+}
+#visual:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: var(--daylight, 0);
+  background:
+    linear-gradient(
+      180deg,
+      #fffefaed,
+      rgba(255, 254, 249, 0.65) 9%,
+      transparent 20%,
+      transparent 57%,
+      #fffdf66a 76%,
+      #fffdfa 99%
+    ),
+    radial-gradient(ellipse at 14% 86%, #fffcf5 15%, transparent 52%);
+}
+#stage[data-mode='lowRight'] #visual:after {
+  transform: scaleX(-1);
+}
+#stage[data-copy='11'] #visual:after,
+#stage[data-copy='2'] #visual:after {
+  background: linear-gradient(#fffdf6e6, transparent 23%, transparent 40%, #fffdf6df 71%, #fffdfa);
+}
+#stage {
+  --ink: color-mix(in srgb, #102736 calc(100% * var(--daylight, 0)), #f8fcff);
+  --a: color-mix(in srgb, #006469 calc(100% * var(--daylight, 0)), #89f5fa);
+  color: var(--ink);
+  --line: color-mix(in srgb, currentColor 44%, transparent);
+}
+#stage .copy:not(.hero) p,
+#stage #hint,
+#stage #counter,
+#stage .round,
+#stage .glass {
+  color: var(--ink);
+}
+#stage #contact,
+#stage .round {
+  background-color: transparent;
+  border-color: var(--line);
+}
+#stage button {
+  transition: transform 0.2s;
+}
+#stage .primary {
+  background: #89f5fa;
+}
+#stage .round:hover,
+#stage .glass:hover,
+#stage .primary:hover {
+  background: #fff;
+  color: #05242c;
+}
+#stage #steps button:before {
+  background: linear-gradient(to right, var(--a) var(--fill), var(--line) var(--fill));
+}
+#stage #brand img {
+  filter: brightness(calc(1 - 0.64 * var(--daylight, 0)));
+}
+#stage .copy.low h2 {
+  font-size: min(4.45vw, 7vh);
+}
+#stage #cue,
+#stage #time {
+  color: var(--ink);
+  text-shadow: none;
+}
+#stage #time,
+#stage #future {
+  color: white;
+  background: #0b202cb5;
+  padding: 0.28em 0.58em;
+  border-radius: 4px;
+}
+#stage #time {
+  font-size: clamp(21px, 2.4vw, 46px);
+}
+@media (max-aspect-ratio: 1.15) {
+  #stage #future {
+    top: 10%;
+    font-size: 9px;
+  }
+  #stage #time {
+    left: var(--side);
+    right: auto;
+    top: 14%;
+  }
+}
+#stage .center .primary {
+  background: #06101d7d;
+}
+#stage .center .primary:hover {
+  background: #fff;
+}
+@media (max-aspect-ratio: 1.15) {
+  #shots {
+    background-color: color-mix(in srgb, #fffaf0 calc(100% * var(--daylight, 0)), #03080c);
+  }
+  #visual:after {
+    background: linear-gradient(
+      #fffdf8 0%,
+      #fffdf8ac 9%,
+      transparent 21%,
+      transparent 38%,
+      #fffdf9eb 55%,
+      #fffdfa 66%
+    );
+  }
+  #stage .copy.low h2 {
+    font-size: clamp(28px, min(8.6vw, 5.3vh), 46px);
+  }
+}
+@media (max-height: 535px) and (orientation: landscape) {
+  #visual:after {
+    background:
+      linear-gradient(90deg, #fffdf9e8, transparent 75%),
+      linear-gradient(#fffdf9c7, transparent 23%, transparent 70%, #fffdf9d9);
+  }
+}

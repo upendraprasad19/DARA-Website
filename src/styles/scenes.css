@@ -1,0 +1,457 @@
+:root {
+  --side: 4.3vw;
+  --a: #89f5fa;
+}
+#stage,
+#visual,
+#shots,
+#shade,
+#chapters,
+#space {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+#stage {
+  touch-action: pinch-zoom;
+  isolation: isolate;
+  background: #03070b;
+}
+#visual,
+#chapters {
+  pointer-events: none;
+}
+#visual {
+  z-index: -1;
+}
+#shots,
+#space {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+}
+#shots {
+  isolation: isolate;
+  background: #03080c center/cover no-repeat;
+}
+#space {
+  mix-blend-mode: screen;
+}
+.plane,
+.modelPass,
+.studio,
+.horizon,
+.sun {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.plane {
+  display: none;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+}
+.surround {
+  position: absolute;
+  inset: -9%;
+  background: center/cover;
+  filter: blur(23px);
+  opacity: 0;
+}
+.horizon {
+  background:
+    linear-gradient(90deg, #030b13cd, transparent 74%),
+    linear-gradient(0deg, #02080bf2, transparent 50%),
+    url('/art/dawn.webp') center/cover;
+  filter: saturate(0.77);
+}
+.horizon:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(100deg, #040b12 6%, #111d2596 47%, #132c3d4d 79%),
+    linear-gradient(0deg, #06141b 4%, transparent 45%);
+  opacity: calc(1 - var(--day) * 0.9);
+}
+.horizon:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 50%,
+      #0a161dcf 50.2% 51%,
+      #efc78866 51.15%,
+      transparent 51.3%,
+      transparent 83%,
+      #060c11 83.15% 84%,
+      #ffdfa45e 84.1%,
+      transparent 84.3%
+    ),
+    linear-gradient(180deg, transparent 74%, #ffc9894a 74.1%, #0f1824d4 74.4%, #080e18 83%);
+  opacity: var(--day);
+}
+.sun {
+  background:
+    radial-gradient(ellipse at 90% 40%, #4dddec21, transparent 37%),
+    radial-gradient(ellipse at 50% 47%, #ffe1ab14, transparent 29%);
+}
+.studio {
+  background: radial-gradient(ellipse at 70% 48%, #214252, #081218 41%, #02060b 78%);
+  opacity: 0;
+}
+.studio:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(90deg, #79c3d314 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(#79c3d314 0 1px, transparent 1px 64px);
+  mask-image: radial-gradient(ellipse at 67% 50%, black, transparent 77%);
+}
+#shade {
+  background: linear-gradient(#02070ed1, transparent 25%, transparent 67%, #01050cee);
+}
+#shade:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(35deg, #02070cf2 3%, #0108119c 31%, transparent 63%),
+    linear-gradient(transparent 32%, #02071187 81%);
+  opacity: var(--lit);
+}
+[data-mode='hero'] #shade:before,
+[data-mode='left'] #shade:before {
+  background: linear-gradient(90deg, #01070de0 0%, #02070d88 33%, transparent 62%);
+}
+[data-mode='right'] #shade:before {
+  background: linear-gradient(270deg, #01070df0, #02070dac 32%, transparent 64%);
+}
+[data-mode='center'] #shade:before {
+  background: linear-gradient(transparent 25%, #03070be6 81%);
+}
+.copy.left p {
+  max-width: 26em;
+}
+#shots:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: center/cover no-repeat;
+  transition: opacity 0.4s;
+}
+[data-scene='12'][data-path='clinic'] #shots:after {
+  background-image: url(/film/44.webp);
+  opacity: 1;
+}
+[data-scene='12'][data-path='supplier'] #shots:after {
+  background-image: url(/film/45.webp);
+  opacity: 1;
+}
+header {
+  top: max(24px, 4.4vh);
+}
+#brand img {
+  width: 44px;
+}
+#brand span {
+  font-size: 19px;
+}
+#brand small {
+  font-size: 8px;
+}
+.audience {
+  display: flex;
+  gap: 36px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.audience button,
+.routes button {
+  font-size: 14px;
+  font-weight: 550;
+  height: 42px;
+}
+.routes {
+  display: none;
+}
+nav {
+  gap: 2.2vw;
+}
+#menu i {
+  height: 1.5px;
+  width: 26px;
+}
+#menu {
+  width: 31px;
+}
+#sound {
+  gap: 10px;
+}
+.wave {
+  gap: 2px;
+}
+#contact {
+  height: 45px;
+  gap: 15px;
+  font-size: 14px;
+  padding: 0 20px;
+}
+.copy {
+  position: absolute;
+  display: none;
+  left: 7.1vw;
+  top: 51%;
+  translate: 0 -50%;
+  width: min(46vw, 810px);
+  pointer-events: none;
+}
+.copy.active {
+  display: block;
+}
+.copy.low,
+.copy.center {
+  top: auto;
+  bottom: 16.25%;
+  translate: none;
+  width: min(64vw, 900px);
+}
+.copy.center {
+  left: 50%;
+  translate: -50% 0;
+  text-align: center;
+}
+.copy.center .actions,
+.copy.center .eyebrow {
+  justify-content: center;
+}
+.copy.right {
+  left: 57%;
+  width: 38%;
+}
+.copy.hero {
+  left: 7.1%;
+  width: 48%;
+}
+.copy p {
+  font-size: clamp(16px, 1.28vw, 22px);
+  line-height: 1.55;
+  max-width: 34em;
+  color: #f0f3f6;
+  font-weight: 460;
+  text-wrap: pretty;
+}
+.copy.hero p {
+  font-size: clamp(19px, 1.54vw, 27px);
+  font-weight: 440;
+  max-width: 20.3em;
+  color: #e2e9ed;
+  text-wrap: balance;
+}
+.eyebrow {
+  font-size: clamp(10px, 0.8vw, 14px);
+  letter-spacing: 0.16em;
+}
+.eyebrow:before {
+  width: 34px;
+}
+h1 {
+  font-size: min(10.6vw, 17vh);
+  line-height: 1.08;
+  letter-spacing: -0.07em;
+  margin: 20px 0 22px;
+  font-weight: 560;
+}
+h1 em {
+  font-weight: 260;
+  letter-spacing: -0.075em;
+  margin-left: 0.125em;
+}
+.copy h2 {
+  font-size: clamp(37px, min(5.1vw, 8.9vh), 94px);
+  text-wrap: balance;
+  margin: 16px 0 20px;
+  font-weight: 520;
+  letter-spacing: -0.054em;
+}
+.copy.left h2,
+.copy.right h2 {
+  font-size: min(4.95vw, 8.3vh);
+}
+.primary {
+  height: 54px;
+  padding-inline: 25px;
+  gap: 27px;
+  font-weight: 700;
+}
+.actions {
+  margin-top: 26px;
+}
+.hero .actions {
+  margin-top: 36px;
+}
+.actions .glass {
+  height: 54px;
+}
+.center .pill {
+  background: #06101d7d;
+  color: white;
+  border: 1px solid #fffb;
+  min-width: 184px;
+}
+.center .pill:hover {
+  background: var(--a);
+  color: #020910;
+}
+.down {
+  transform: rotate(90deg);
+}
+footer {
+  bottom: 4.45vh;
+}
+.arrows {
+  gap: 9px;
+}
+#auto {
+  margin-right: 12px;
+}
+#auto svg {
+  width: 17px;
+}
+#auto.playing {
+  border-color: var(--a);
+  color: var(--a);
+}
+.round {
+  height: 45px;
+  width: 45px;
+}
+.round:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+#steps {
+  touch-action: none;
+  gap: 4px;
+}
+#steps button {
+  width: clamp(10px, 1.24vw, 25px);
+  cursor: ew-resize;
+}
+#steps button:before,
+#steps button.lit:before {
+  background: linear-gradient(to right, var(--a) var(--fill), #cedee950 var(--fill));
+  transition: none;
+}
+#steps button:hover:before {
+  height: 4px;
+}
+#num {
+  font-size: 15px;
+}
+#counter {
+  gap: 14px;
+  font-size: 13px;
+}
+#scroll {
+  letter-spacing: 0.17em;
+  font-size: 11px;
+  gap: 10px;
+}
+#scroll svg {
+  width: 17px;
+  color: var(--a);
+}
+#position {
+  height: 2px;
+  background: var(--a);
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: calc(var(--progress) * 100%);
+  pointer-events: none;
+}
+#time,
+#cue,
+#future {
+  position: absolute;
+  right: var(--side);
+  top: 17%;
+  font: 13px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: #d9ffff;
+  pointer-events: none;
+  text-shadow: 0 2px 8px #000;
+}
+#future {
+  display: none;
+  color: #ffda9c;
+}
+#stage[data-scene='11'] #future {
+  display: block;
+}
+#time {
+  font-size: clamp(34px, 4.7vw, 85px);
+  letter-spacing: -0.07em;
+}
+#subtitle {
+  z-index: 3;
+  bottom: 12%;
+  font-size: 14px;
+}
+.viewfinder {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(#0c5f671f, transparent),
+    repeating-linear-gradient(#0002 0px 1px, transparent 1px 4px);
+  font: 12px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.reveal[data-copy='7'] .viewfinder {
+  display: block;
+}
+.viewfinder i {
+  position: absolute;
+  top: 23%;
+  height: 37%;
+  width: 32%;
+  left: 34%;
+  border: 1px solid var(--a);
+  box-shadow:
+    0 0 0 200vw #02111b94,
+    0 0 50px #8bfaff40 inset;
+}
+.viewfinder span,
+.viewfinder b {
+  position: absolute;
+  left: 34%;
+  top: 18%;
+  background: #062532d9;
+  color: var(--a);
+  padding: 7px 13px;
+}
+.viewfinder b {
+  top: 61%;
+  font-weight: 400;
+}
+#stage.reveal[data-copy='7'] #shots:after {
+  opacity: 1;
+  background-image: url(/film/15.webp);
+}
+#stage.reveal[data-copy='7'] .copy {
+  z-index: 3;
+}
+#stage.reveal[data-copy='7'] .copy :is(p, h2, .eyebrow) {
+  visibility: hidden;
+}

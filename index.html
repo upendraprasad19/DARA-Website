@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#050b10" />
+    <title>DARA 01 — Dentara Robotics</title>
+    <meta
+      name="description"
+      content="Meet DARA 01, a humanoid in training for dental teams. Explore Dentara Robotics’ prototype, software and vision for dental care from Dubai."
+    />
+    <link rel="icon" href="/icons/mark.svg" />
+    <link rel="preload" href="/art/dawn.webp" as="image" />
+    <link rel="stylesheet" href="/src/styles/index.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <defs>
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></symbol>
+        <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" /></symbol>
+        <symbol id="play" viewBox="0 0 24 24">
+          <path fill="currentColor" stroke="none" d="M7 4 20 12 7 20Z" />
+        </symbol>
+        <symbol id="pause" viewBox="0 0 24 24">
+          <path stroke-width="3" d="M8 5v14m8-14v14" />
+        </symbol>
+      </defs>
+    </svg>
+    <main id="stage">
+      <div id="visual" aria-hidden="true">
+        <div id="shots"
+          ><div class="horizon"></div><div class="sun"></div><div class="studio"></div
+        ></div>
+        <canvas id="space"></canvas>
+        <div id="shade"></div>
+        <div id="time"></div><div id="cue"></div>
+      </div>
+      <header>
+        <button id="brand" aria-label="Dentara Robotics home"
+          ><img src="/icons/mark.svg" alt="" /><span>DENTARA<small>ROBOTICS</small></span></button
+        >
+        <div class="audience"
+          ><button data-path="clinic">For clinics</button
+          ><button data-path="supplier">For suppliers</button></div
+        >
+        <nav>
+          <button id="sound" aria-pressed="false" aria-label="Sound"
+            ><i class="wave"><b></b><b></b><b></b><b></b><b></b></i><span>Sound off</span></button
+          >
+          <button class="pill glass" id="contact"
+            >Contact us <svg class="ne"><use href="#arrow" /></svg
+          ></button>
+          <button id="menu" aria-label="Scene menu"><i></i><i></i></button>
+        </nav>
+      </header>
+      <div id="chapters"></div>
+      <div id="subtitle" aria-live="polite"></div>
+      <footer>
+        <div id="counter"
+          ><button id="num" aria-label="Open scene index">01</button><div id="steps"></div
+          ><span>12</span></div
+        >
+        <button id="scroll"
+          ><svg class="down"><use href="#arrow" /></svg
+          ><span id="hint">Scroll to explore</span></button
+        >
+        <div class="arrows">
+          <button id="auto" class="round" aria-label="Play guided tour" title="Play guided tour"
+            ><svg><use href="#play" /></svg
+          ></button>
+          <button id="prev" class="round" aria-label="Previous scene"
+            ><svg class="back"><use href="#arrow" /></svg
+          ></button>
+          <button id="next" class="round" aria-label="Next scene"
+            ><svg><use href="#arrow" /></svg
+          ></button>
+        </div>
+      </footer>
+      <div class="viewfinder" aria-hidden="true"
+        ><i></i><span>Examination tray</span><b>Mirror &nbsp; / &nbsp; Probe</b></div
+      >
+      <div id="future">Future vision &nbsp; / &nbsp; Specialist control</div>
+      <div id="position"></div>
+    </main>
+    <div id="tracks" aria-hidden="true"></div>
+    <dialog id="index">
+      <div class="panelTop"
+        ><span class="mono">Dentara Robotics &nbsp; / &nbsp; Scene index</span
+        ><button class="round exit" aria-label="Close menu"
+          ><svg><use href="#close" /></svg></button
+      ></div>
+      <div id="tiles"></div
+      ><div class="routes"
+        ><button data-path="clinic">For clinics ↗</button
+        ><button data-path="supplier">For suppliers ↗</button></div
+      >
+      <div class="panelEnd"
+        ><button id="tour"
+          >Play guided tour <svg><use href="#play" /></svg></button
+        ><button id="request"
+          >Contact the team <svg class="ne"><use href="#arrow" /></svg></button
+      ></div>
+    </dialog>
+    <dialog id="enquiry">
+      <div class="panelTop"
+        ><span class="mono">Dentara Robotics &nbsp; / &nbsp; Dubai</span
+        ><button class="round exit" aria-label="Close contact"
+          ><svg><use href="#close" /></svg></button
+      ></div>
+      <h2>Contact the team<span>.</span></h2>
+      <form id="lead">
+        <div class="select"
+          ><button type="button" data-kind="clinic">Clinic or buyer</button
+          ><button type="button" data-kind="supplier">Supplier</button></div
+        >
+        <div class="pair"
+          ><label>Your name<input name="name" required autocomplete="name" maxlength="90" /></label
+          ><label
+            >Work email<input
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+              maxlength="180" /></label
+        ></div>
+        <label
+          >Organisation<input name="company" autocomplete="organization" required maxlength="150"
+        /></label>
+        <label
+          ><span id="ask"></span
+          ><textarea name="message" rows="3" required maxlength="1600"></textarea>
+        </label>
+        <p class="note"
+          >Please leave out patient information. This preview saves enquiries on the local
+          server.</p
+        >
+        <p id="error" role="alert"></p>
+        <button type="submit" class="pill primary"
+          >Submit enquiry <svg class="ne"><use href="#arrow" /></svg
+        ></button>
+      </form>
+      <div id="receipt" hidden
+        ><h3>Enquiry saved.</h3><p></p
+        ><button class="pill primary exit">Return to the story</button></div
+      >
+    </dialog>
+    <audio id="music" preload="none" src="/audio/atmosphere.mp3" loop></audio>
+    <script type="module" src="/src/main.js"></script> </body
+></html>

@@ -1,0 +1,197 @@
+// One unit of camera travel between each pair of storyboard marks.
+export const marks = [0, 4, 7, 10, 14, 18, 22, 25, 28, 32, 34, 38, 42]
+export const sections = [
+  'Awakening',
+  'One person short',
+  'Additional hands',
+  'Hardware & AI',
+  'Learning the task',
+  'Reception',
+  'Chairside',
+  'Instrument care',
+  'Continuity',
+  'Lifecycle support',
+  'From Dubai',
+  'Beyond distance',
+  'Contact',
+]
+export const posters = [2, 5, 8, 11, 15, 19, 23, 26, 29, 33, 35, 41, 43]
+export const art = (n) => '/film/' + String(n).padStart(2, '0') + '.webp'
+export const clamp = (x) => Math.min(1, Math.max(0, x))
+export const mix = (a, b, x) => a + (b - a) * x
+export function smooth(x, a, b) {
+  const t = clamp((x - a) / (b - a))
+  return t * t * (3 - 2 * t)
+}
+export const band = (x, a, b, c, d) => smooth(x, a, b) * (1 - smooth(x, c, d))
+export const starts = [
+  0, 2.32, 5.38, 8.04, 11.81, 17.39, 20.67, 23.73, 26.74, 29.72, 33.2, 35.76, 41.16,
+]
+export const section = (t) => starts.findLastIndex((m) => t >= m)
+export const caption = [
+  // start, end, position, kicker, headline, voice, action, label
+  [
+    -1,
+    0.85,
+    'hero',
+    'Dubai, UAE   /   Prototype in testing',
+    'DARA<em>01</em>',
+    'An AI-powered humanoid in training to support dental teams.',
+    'next',
+    'Explore the story',
+  ],
+  [
+    0.53,
+    2.49,
+    'left',
+    'Dentara Robotics   /   Dubai',
+    'The future of dentistry has a new face.',
+    'Our team in Dubai is teaching a humanoid the routines of a dental practice.',
+  ],
+  [
+    2.15,
+    5.55,
+    'low',
+    'The staffing gap',
+    'What happens when your team is one person short?',
+    'A queue forms. The phone rings. A patient needs help. One receptionist has to choose.',
+  ],
+  [
+    5.2,
+    8.2,
+    'low',
+    'Workforce support',
+    'Give your team an extra pair of hands.',
+    'DARA could guide the next arrival while your receptionist stays with the patient at the desk.',
+  ],
+  [
+    7.87,
+    10.8,
+    'left',
+    'Engineering   /   Concept assembly',
+    'A humanoid is where we begin.',
+    'We’re looking for suppliers of motors, sensors and precision parts that help DARA move.',
+    'motor',
+    'Inspect a joint',
+  ],
+  [
+    10.43,
+    11.96,
+    'right',
+    'Dentara software',
+    'Dental intelligence is what we build.',
+    'Our engineers connect a dentist’s words to the tools and movements behind a task.',
+  ],
+  [
+    11.46,
+    13.29,
+    'low',
+    'AI training   /   Listen',
+    '“DARA, the examination tray, please.”',
+    'A spoken request gives DARA an object to look for.',
+  ],
+  [
+    12.96,
+    15.77,
+    'low',
+    'AI training   /   Recognize and plan',
+    'From a voice to a movement.',
+    'Find the tray with the mirror and probe. Plan a path. If the request is unclear, ask before reaching.',
+    'reveal',
+    'See through DARA’s eyes',
+  ],
+  [
+    15.46,
+    17.54,
+    'low',
+    'AI training   /   Handover',
+    'Learning when to let go.',
+    'In this simulation, DARA holds the tray until the clinician takes its weight.',
+  ],
+  [
+    17.25,
+    20.85,
+    'low',
+    '08:00   /   Reception concept',
+    'Every visit begins with a welcome.',
+    'DARA could help patients register, receive a queue number, make payments and collect invoices.',
+  ],
+  [
+    20.5,
+    23.9,
+    'low',
+    '10:30   /   Chairside concept',
+    'Let dentists focus on dentistry.',
+    'A dentist could ask for instruments and stay beside the patient while DARA brings them over.',
+  ],
+  [
+    23.56,
+    26.9,
+    'lowRight',
+    '13:00   /   Instrument care',
+    'The work between appointments.',
+    'DARA could transport closed instrument cassettes. Trained staff oversee sterilization and safety checks.',
+  ],
+  [
+    26.59,
+    29.89,
+    'low',
+    'A day with DARA   /   Illustrative schedule',
+    'Keep your practice moving.',
+    'Extra help during the rush. Scheduled charging and diagnostics after hours to reduce interruptions.',
+  ],
+  [
+    29.56,
+    31.83,
+    'low',
+    'Dubai   /   Software development',
+    'A workforce that keeps learning.',
+    'Our engineers can rehearse new movements in simulation and test updates before they reach a clinic.',
+  ],
+  [
+    31.52,
+    33.36,
+    'low',
+    'Proposed ownership plan',
+    'Support beyond delivery.',
+    'Our plan pairs a one-time purchase with annual maintenance, spare parts, software updates and 24/7 technical support from Dubai.',
+    'clinic',
+    'Discuss ownership',
+  ],
+  [
+    33.03,
+    35.92,
+    'lowRight',
+    'Global partnerships   /   Planned network',
+    'From Dubai to the world.',
+    'We plan to source parts from manufacturing partners and ship DARA from Dubai to clinics worldwide.',
+    'supplier',
+    'Supply components',
+  ],
+  [
+    35.6,
+    38.76,
+    'low',
+    'A remote clinic',
+    'What if a specialist was always within reach?',
+    'Imagine a remote clinic where a local team can call on a specialist thousands of kilometres away.',
+  ],
+  [
+    38.4,
+    41.33,
+    'low',
+    'Dubai   /   Remote dentistry',
+    'Different continents. One human intention.',
+    'A specialist could one day control DARA during a dental procedure, with the local clinical team beside the patient.',
+  ],
+  [
+    41,
+    43,
+    'center',
+    'Dentara Robotics   /   Contact',
+    'Let’s build the future of dentistry together.',
+    '',
+    'clinic',
+    'For clinics',
+  ],
+]

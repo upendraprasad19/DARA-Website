@@ -1,0 +1,487 @@
+@media (max-width: 1100px) {
+  .audience {
+    gap: 20px;
+    left: 45%;
+  }
+  .actions .pill {
+    padding: 0 16px;
+    font-size: 13px;
+    gap: 13px;
+    height: 46px;
+  }
+  .actions {
+    gap: 9px;
+  }
+}
+@media (max-aspect-ratio: 1.15) {
+  #shots,
+  #space {
+    inset: 0 0 auto;
+    height: 70%;
+    mask-image: linear-gradient(black 61%, transparent 99%);
+  }
+  #stage #visual #shade {
+    background: linear-gradient(#01060be6, transparent 19%, transparent 41%, #03070b 70%);
+  }
+  #stage #visual #shade:before {
+    display: none;
+  }
+  .copy,
+  .copy.hero,
+  .copy.left,
+  .copy.right,
+  .copy.low,
+  .copy.center {
+    left: 7%;
+    width: 86%;
+    translate: 0;
+    top: auto;
+    bottom: 15%;
+    text-align: left;
+  }
+  .copy.center .actions,
+  .copy.center .eyebrow {
+    justify-content: flex-start;
+  }
+  .copy h2,
+  .copy.left h2,
+  .copy.right h2 {
+    font-size: clamp(33px, min(7vw, 6vh), 68px);
+    margin: 14px 0;
+  }
+  .copy p {
+    font-size: clamp(16px, 2vh, 21px);
+  }
+  .copy.hero p {
+    font-size: clamp(18px, 2.3vh, 23px);
+    text-wrap: pretty;
+  }
+  h1 {
+    font-size: min(18vw, 12vh);
+    margin: 12px 0;
+  }
+  .hero .actions,
+  .actions {
+    margin-top: 22px;
+  }
+  #scroll {
+    display: none;
+  }
+  .audience {
+    display: none;
+  }
+  .routes {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 15px;
+  }
+  #tiles {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #time,
+  #cue,
+  #future {
+    top: 12%;
+    font-size: 11px;
+  }
+  #time {
+    font-size: 34px;
+  }
+  .viewfinder i {
+    width: 52%;
+    left: 24%;
+    height: 29%;
+    top: 18%;
+  }
+  .viewfinder span,
+  .viewfinder b {
+    left: 24%;
+    top: 13%;
+    font-size: 10px;
+  }
+  .viewfinder b {
+    top: 48%;
+  }
+}
+@media (max-width: 860px) {
+  .audience {
+    display: none;
+  }
+  .routes {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 15px;
+  }
+}
+@media (max-width: 700px) {
+  :root {
+    --side: 6vw;
+  }
+  header {
+    top: max(16px, env(safe-area-inset-top));
+  }
+  #brand {
+    gap: 7px;
+  }
+  #brand img {
+    width: 30px;
+  }
+  #brand span {
+    font-size: 14px;
+  }
+  #brand small {
+    font-size: 6px;
+    margin-top: 4px;
+  }
+  nav {
+    gap: 14px;
+  }
+  #sound span {
+    display: none;
+  }
+  #menu {
+    width: 25px;
+  }
+  #menu i {
+    width: 23px;
+  }
+  #contact {
+    height: 36px;
+    font-size: 12px;
+    gap: 6px;
+    padding: 0 12px;
+  }
+  #contact svg {
+    width: 14px;
+  }
+  .eyebrow {
+    font-size: 10px;
+    gap: 9px;
+  }
+  .eyebrow:before {
+    width: 20px;
+  }
+  .copy h2,
+  .copy.left h2,
+  .copy.right h2 {
+    font-size: clamp(30px, min(8.6vw, 5.3vh), 46px);
+    margin: 13px 0;
+  }
+  .copy p {
+    font-size: clamp(15px, 1.94vh, 18px);
+    line-height: 1.5;
+  }
+  .actions .pill {
+    height: 44px;
+    padding: 0 14px;
+    gap: 10px;
+    font-size: 13px;
+    min-width: 0;
+  }
+  .actions .pill svg {
+    width: 16px;
+  }
+  .hero .actions .pill {
+    height: 48px;
+    gap: 23px;
+    padding: 0 21px;
+    font-size: 14px;
+  }
+  footer {
+    bottom: max(22px, env(safe-area-inset-bottom));
+  }
+  #steps {
+    gap: 3px;
+  }
+  #steps button {
+    width: 1.72vw;
+  }
+  #counter {
+    gap: 8px;
+    font-size: 11px;
+  }
+  #num {
+    font-size: 14px;
+  }
+  .arrows {
+    gap: 6px;
+  }
+  #auto {
+    margin-right: 2px;
+  }
+  .round {
+    height: 38px;
+    width: 38px;
+  }
+  #subtitle {
+    font-size: 12px;
+    bottom: 10%;
+    white-space: normal;
+    width: max-content;
+    max-width: 90%;
+  }
+  dialog,
+  #index {
+    padding: 18px;
+  }
+  #tiles {
+    gap: 9px;
+    grid-template-columns: repeat(2, 1fr);
+    margin: 16px 0;
+  }
+  #tiles button {
+    padding: 8px;
+    gap: 5px;
+    font-size: 12px;
+    aspect-ratio: 2;
+  }
+  #tiles button span {
+    font-size: 10px;
+    line-height: 16px;
+  }
+  .panelEnd button {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .panelTop .mono {
+    font-size: 10px;
+  }
+  .pair {
+    display: block;
+  }
+  label {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 385px) {
+  nav {
+    gap: 10px;
+  }
+  #contact svg {
+    display: none;
+  }
+  .actions .pill {
+    font-size: 12px;
+    padding: 0 10px;
+    gap: 4px;
+  }
+  #steps {
+    gap: 2px;
+  }
+  #counter {
+    gap: 5px;
+  }
+}
+@media (max-height: 740px) {
+  .actions,
+  .hero .actions {
+    margin-top: 16px;
+  }
+  .copy h2 {
+    margin: 11px 0;
+  }
+  .copy p {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+}
+@media (max-height: 680px) and (orientation: portrait) {
+  .copy h2,
+  .copy.left h2,
+  .copy.right h2 {
+    font-size: 27px;
+    margin: 9px 0;
+  }
+  .copy p {
+    font-size: 14px;
+  }
+  .copy.hero p {
+    font-size: 16px;
+  }
+  .copy .actions {
+    margin-top: 12px;
+  }
+  .actions .pill {
+    height: 39px;
+  }
+  #shots,
+  #space {
+    height: 60%;
+  }
+  #stage #visual #shade {
+    background: linear-gradient(#01060be6, transparent 19%, transparent 30%, #03070b 57%);
+  }
+  .eyebrow {
+    font-size: 8.5px;
+  }
+}
+@media (max-height: 535px) and (orientation: landscape) {
+  header,
+  footer {
+    height: 45px;
+  }
+  header {
+    top: 6px;
+  }
+  footer {
+    bottom: 6px;
+  }
+  #scroll {
+    display: none;
+  }
+  #contact {
+    height: 34px;
+  }
+  .copy,
+  .copy.low,
+  .copy.left,
+  .copy.right,
+  .copy.center {
+    top: 51%;
+    bottom: auto;
+    translate: 0 -50%;
+    width: 57%;
+    left: 5%;
+    text-align: left;
+  }
+  .copy.right {
+    left: 48%;
+    width: 48%;
+  }
+  h1 {
+    margin: 8px 0;
+    font-size: 14vh;
+  }
+  .copy h2,
+  .copy.left h2,
+  .copy.right h2 {
+    font-size: min(7.6vh, 32px);
+    margin: 8px 0;
+  }
+  .copy p,
+  .copy.hero p {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .copy .actions {
+    margin-top: 10px;
+  }
+  .actions .pill,
+  .hero .actions .pill {
+    height: 34px;
+    gap: 8px;
+    font-size: 12px;
+    padding: 0 15px;
+    min-width: 0;
+  }
+  .eyebrow {
+    font-size: 9px;
+  }
+  .round {
+    width: 34px;
+    height: 34px;
+  }
+  .copy.center .actions,
+  .copy.center .eyebrow {
+    justify-content: start;
+  }
+  #time,
+  #cue,
+  #future {
+    font-size: 9px;
+    top: 18%;
+  }
+  #stage #shade:before {
+    background: linear-gradient(90deg, #02070cf5, transparent 82%);
+  }
+  #subtitle {
+    bottom: 14%;
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (min-aspect-ratio: 1.151) and (min-height: 536px) {
+  .copy.lowRight {
+    left: auto;
+    right: 6.5%;
+    width: 47%;
+    bottom: 16.5%;
+    top: auto;
+    translate: none;
+  }
+  #stage[data-mode='lowRight'] #shade:before {
+    background:
+      linear-gradient(320deg, #02070cfd 3%, #010811bd 31%, transparent 66%),
+      linear-gradient(transparent 32%, #02071187 81%);
+  }
+  #stage[data-copy='4'] .copy.left {
+    width: 35vw;
+  }
+  #stage[data-copy='4'] h2 {
+    font-size: min(4.35vw, 7vh);
+  }
+  #stage[data-copy='4'] .copy p {
+    max-width: 24em;
+  }
+  #stage[data-copy='4'] .actions {
+    flex-wrap: wrap;
+  }
+  #stage[data-copy='4'] .actions .pill {
+    padding: 0 16px;
+    height: 46px;
+    gap: 11px;
+    font-size: 14px;
+  }
+  #stage[data-copy='4'] #shade:before {
+    background: linear-gradient(90deg, #01070dc9, transparent 55%);
+  }
+  #stage[data-copy='7'] .copy h2,
+  #stage[data-copy='10'] .copy h2 {
+    font-size: min(4.45vw, 7vh);
+  }
+  #stage[data-copy='7'] .copy {
+    bottom: 14%;
+  }
+}
+@media (max-aspect-ratio: 1.15) {
+  .copy.lowRight {
+    top: auto;
+    left: 7%;
+    bottom: 15%;
+    width: 86%;
+    translate: none;
+  }
+  #stage[data-copy='4'] .actions {
+    gap: 7px;
+  }
+  #stage[data-copy='4'] .actions .pill {
+    font-size: 12px;
+    gap: 6px;
+    padding: 0 10px;
+  }
+  #stage[data-copy='4'] .actions .pill svg {
+    width: 14px;
+  }
+  #stage[data-copy='4'] .copy.left {
+    bottom: 13%;
+  }
+}
+@media (max-width: 350px) {
+  #stage[data-copy='4'] .actions .pill {
+    font-size: 11px;
+    padding: 0 8px;
+  }
+}
+@media (max-height: 535px) and (orientation: landscape) {
+  .copy.lowRight {
+    width: 52%;
+    left: 6%;
+  }
+}

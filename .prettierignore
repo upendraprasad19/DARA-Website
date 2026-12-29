@@ -1,0 +1,6 @@
+notices
+public
+package-lock.json
+dist
+test-results
+.vercel
