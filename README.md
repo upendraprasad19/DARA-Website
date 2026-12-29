@@ -11,7 +11,9 @@ npm ci
 npm run dev
 ```
 
-Open http://127.0.0.1:4173. Scroll or swipe to move through the story, use the arrows to jump between chapters, or select play for a guided tour. Sound is optional.
+Open http://127.0.0.1:4173. Scroll or swipe to move through the story. After four seconds of inactivity following a scroll, the guided tour continues from that position. Scroll to take control again. Stop tour keeps automatic playback off until you choose Tour. Reduced motion disables automatic tours.
+
+Sound starts when the browser permits it. If you see Tap sound, use the sound button to start playback. Muting stays in effect as you navigate and switch tabs.
 
 ## Developer guide
 

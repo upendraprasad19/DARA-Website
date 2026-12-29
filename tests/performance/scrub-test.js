@@ -31,6 +31,11 @@ try {
   await p.waitForTimeout(850)
   console.log('Flick:', frames, 'stopped at', await position())
   assert((await position()) > 1 && (await position()) < 5.38)
+  // Compare still frames in manual mode. The idle tour and sound meter move independently.
+  await p.keyboard.press('Escape')
+  await p.waitForSelector('#sound[aria-pressed="true"]')
+  await p.click('#sound')
+  assert.equal(await p.getAttribute('#sound', 'aria-pressed'), 'false')
   const seek = async (n) => {
     await p.evaluate(
       (x) => scrollTo(0, Math.round((x * (document.body.offsetHeight - innerHeight)) / 42)),

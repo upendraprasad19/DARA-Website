@@ -20,6 +20,7 @@ try {
   const errors = []
   page.on('pageerror', (e) => errors.push(String(e)))
   await page.goto('http://127.0.0.1:4297', { waitUntil: 'networkidle' })
+  assert(await page.isVisible('#sound span'))
   const client = await page.context().newCDPSession(page)
   await client.send('Input.dispatchTouchEvent', {
     type: 'touchStart',
@@ -35,6 +36,21 @@ try {
   await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
   await page.waitForFunction(() => Number(document.querySelector('#stage').dataset.position) > 0.08)
   await page.waitForTimeout(650)
+  await page.waitForFunction(() => document.querySelector('#music').currentTime > 0.1)
+  const position = () => page.locator('#stage').evaluate((el) => Number(el.dataset.position))
+  const pausedAt = await position()
+  await page.waitForSelector('#auto.playing')
+  assert((await position()) >= pausedAt - 0.01)
+  await page.waitForFunction(
+    (x) => Number(document.querySelector('#stage').dataset.position) > x + 0.03,
+    pausedAt,
+  )
+  await page.tap('#auto')
+  await page.tap('#sound')
+  await page.waitForTimeout(4400)
+  assert.equal(await page.isVisible('#auto.playing'), false)
+  assert(await page.$eval('#music', (a) => a.paused))
+  console.log('idle tour, stop and mute passed')
   await page.tap('#next')
   await page.waitForTimeout(1900)
   const scene = Number(await page.getAttribute('#stage', 'data-scene'))

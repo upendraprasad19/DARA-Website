@@ -3,7 +3,7 @@ import { film } from '../animations/film.js'
 import { caption, marks, starts, section, smooth, band, clamp, mix } from '../config/story.js'
 const end = marks.at(-1)
 const clampT = (t) => clamp(t / end) * end
-export function journey({ stage, copies, motion, select, stop, playing }) {
+export function journey({ stage, copies, motion, select, stop, playing, resume }) {
   const screen = film(document.querySelector('#shots'), motion)
   const strip = document.querySelector('#steps'),
     buttons = [...strip.children]
@@ -121,13 +121,23 @@ export function journey({ stage, copies, motion, select, stop, playing }) {
   function jump(x) {
     window.scrollTo({ top: Math.round(pitch * clampT(x)), behavior: 'instant' })
   }
+  let idle
+  function scheduleTour() {
+    clearTimeout(idle)
+    if (motion.matches || document.hidden) return
+    idle = setTimeout(() => {
+      if (!driving && t > 0 && t < end - 0.04 && !document.hidden && !motion.matches) resume()
+    }, 4000)
+  }
   function halt() {
+    clearTimeout(idle)
     travel?.kill()
     travel = null
     driving = false
     if (playing()) stop()
   }
-  function drive(destination, auto = false) {
+  function drive(destination, auto = false, fromScroll = false) {
+    clearTimeout(idle)
     haltTravel()
     if (motion.matches && !auto) {
       jump(destination)
@@ -148,7 +158,7 @@ export function journey({ stage, copies, motion, select, stop, playing }) {
       },
     })
     if (auto) {
-      travel.to(cursor, { at: cursor.at, duration: 1.5 })
+      if (!fromScroll) travel.to(cursor, { at: cursor.at, duration: 1.5 })
       for (const landmark of marks) {
         if (landmark <= cursor.at + 0.015) continue
         const from = Math.max(cursor.at, marks[marks.indexOf(landmark) - 1] || 0)
@@ -190,6 +200,7 @@ export function journey({ stage, copies, motion, select, stop, playing }) {
     origin = null
   strip.addEventListener('pointerdown', (e) => {
     if (e.button === 0) {
+      clearTimeout(idle)
       origin = e.clientX
       drag = false
     }
@@ -207,7 +218,10 @@ export function journey({ stage, copies, motion, select, stop, playing }) {
     jump(mix(starts[idx], idx === 11 ? end : starts[idx + 1], p - idx))
   })
   for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture'])
-    window.addEventListener(ev, () => (origin = null))
+    window.addEventListener(ev, () => {
+      if (origin !== null && drag) scheduleTour()
+      origin = null
+    })
   strip.addEventListener(
     'click',
     (e) => {
@@ -228,6 +242,7 @@ export function journey({ stage, copies, motion, select, stop, playing }) {
       if (e.ctrlKey || !e.deltaY || document.querySelector('dialog[open]')) return
       e.preventDefault()
       if (driving) halt()
+      scheduleTour()
       const px = e.deltaY * (e.deltaMode === 1 ? 28 : e.deltaMode === 2 ? innerHeight : 1)
       const reverse = dir && Math.sign(px) !== dir
       if (reverse) residue = 0
@@ -263,21 +278,32 @@ export function journey({ stage, copies, motion, select, stop, playing }) {
       if (!touch || e.touches.length !== 1) return
       if (e.cancelable) e.preventDefault()
       if (driving) halt()
+      clearTimeout(idle)
       const y = e.touches[0].clientY
       const next = (touch.from + touch.y - y) / pitch
       jump(motion.matches ? next : Math.max(t - 0.38, Math.min(t + 0.38, next)))
-      touch = { from: scrollY, y }
+      touch = { from: scrollY, y, moved: true }
     },
     { passive: false },
   )
+  for (const event of ['touchend', 'touchcancel']) {
+    stage.addEventListener(
+      event,
+      () => {
+        if (touch?.moved) scheduleTour()
+        touch = null
+      },
+      { passive: true },
+    )
+  }
   resize()
   return {
     move(n) {
       halt()
       drive(marks[Math.max(0, Math.min(12, n))])
     },
-    tour() {
-      drive(end, true)
+    tour(fromScroll) {
+      drive(end, true, fromScroll)
     },
     halt,
   }

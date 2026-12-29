@@ -269,9 +269,10 @@ export function opening(container, refresh) {
     tray.visible = train || transfer
     dial.visible = t >= 26.01 && t <= 27.9
     paper.visible = t >= 4.57 && t <= 6.41
-    if (shot) paper.visible = dial.visible = globe.visible = false
+    if (shot) paper.visible = dial.visible = false
     ticket.visible = t >= 18.95 && t <= 20.21
-    globe.visible = t >= 33.19 && t < 35.05
+    // The network shot owns the map. Never overlay the standalone globe's last pose.
+    globe.visible = !shot && t >= 33.19 && t < 35.05
     if (
       !root.visible &&
       !tray.visible &&

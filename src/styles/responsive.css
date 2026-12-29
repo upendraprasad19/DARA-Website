@@ -136,8 +136,12 @@
   nav {
     gap: 14px;
   }
-  #sound span {
-    display: none;
+  #sound {
+    flex-direction: column;
+    gap: 2px;
+    width: 52px;
+    font-size: 10px;
+    white-space: nowrap;
   }
   #menu {
     width: 25px;
@@ -190,11 +194,14 @@
   footer {
     bottom: max(22px, env(safe-area-inset-bottom));
   }
+  #auto svg {
+    width: 13px;
+  }
   #steps {
-    gap: 3px;
+    gap: 2px;
   }
   #steps button {
-    width: 1.72vw;
+    width: min(1.72vw, calc((88vw - 245px) / 12));
   }
   #counter {
     gap: 8px;
@@ -207,7 +214,11 @@
     gap: 6px;
   }
   #auto {
-    margin-right: 2px;
+    min-width: 79px;
+    padding: 0 7px;
+    font-size: 11px;
+    gap: 4px;
+    margin-right: 0;
   }
   .round {
     height: 38px;
@@ -474,6 +485,15 @@
   }
 }
 @media (max-width: 350px) {
+  #contact {
+    padding: 0 8px;
+  }
+  #brand span {
+    font-size: 12px;
+  }
+  #brand img {
+    width: 24px;
+  }
   #stage[data-copy='4'] .actions .pill {
     font-size: 11px;
     padding: 0 8px;

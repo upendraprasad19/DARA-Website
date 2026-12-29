@@ -71,25 +71,32 @@ let current = -1,
   camera
 const anyOpen = () => !!$('dialog[open]')
 const autoBtn = $('#auto')
-function tour(on) {
+let autoResume = true
+function tour(on, fromScroll = false) {
+  if (on) autoResume = true
   if (!on && playing) {
     playing = false
     camera.halt()
   }
   playing = on
   autoBtn.classList.toggle('playing', on)
-  autoBtn.innerHTML = icon(on ? 'pause' : 'play')
-  autoBtn.title = on ? 'Pause guided tour' : 'Play guided tour'
+  autoBtn.innerHTML =
+    icon(on ? 'pause' : 'play') + '<span>' + (on ? 'Stop tour' : 'Tour') + '</span>'
+  autoBtn.title = on ? 'Stop guided tour' : 'Play guided tour'
   autoBtn.setAttribute('aria-label', autoBtn.title)
   $('#hint').textContent = on
-    ? 'Pause tour'
+    ? 'Scroll to take control'
     : current === 12
       ? 'Back to start'
       : 'Scroll to explore'
-  if (on) camera.tour()
+  if (on) camera.tour(fromScroll)
 }
-autoBtn.onclick = () => tour(!playing)
-$('#scroll').onclick = () => (playing ? tour(false) : go((current + 1) % 13))
+function stopTour() {
+  autoResume = false
+  tour(false)
+}
+autoBtn.onclick = () => (playing ? stopTour() : tour(true))
+$('#scroll').onclick = () => (playing ? stopTour() : go((current + 1) % 13))
 function hideReveal() {
   stage.classList.remove('reveal')
   const b = $('[data-action="reveal"]')
@@ -102,7 +109,7 @@ function select(n) {
   stage.dataset.scene = n
   $('#num').textContent = num(Math.min(11, n))
   $('#hint').textContent = playing
-    ? 'Pause tour'
+    ? 'Scroll to take control'
     : n === 12
       ? 'Back to start'
       : n === 11
@@ -117,7 +124,18 @@ function select(n) {
   $('#next').title = n === 12 ? 'Back to start' : 'Next scene'
   sound.scene(n)
 }
-camera = journey({ stage, copies, motion, select, playing: () => playing, stop: () => tour(false) })
+camera = journey({
+  stage,
+  copies,
+  motion,
+  select,
+  playing: () => playing,
+  stop: () => tour(false),
+  resume() {
+    if (autoResume && !anyOpen() && !stage.classList.contains('reveal') && current !== 12)
+      tour(true, true)
+  },
+})
 function go(n) {
   hideReveal()
   camera.move(n)
@@ -167,7 +185,7 @@ window.addEventListener('keydown', (e) => {
   if (anyOpen() || e.altKey || e.ctrlKey || e.metaKey) return
   if (e.key === 'Escape') {
     hideReveal()
-    tour(false)
+    stopTour()
     return
   }
   if (e.key === ' ' && e.target.closest('button')) return
@@ -283,7 +301,7 @@ all('[data-action]').forEach((b) => {
   } else b.onclick = () => (id === 'next' ? go(1) : id === 'motor' ? joint() : enquiry(id))
 })
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) tour(false)
+  if (document.hidden) camera.halt()
 })
 
 all('[data-path]').forEach((b) => (b.onclick = () => enquiry(b.dataset.path)))
