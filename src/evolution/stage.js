@@ -5,12 +5,12 @@ import { smooth as s, mix } from '../config/story.js'
 const shots = {
   0: ['city', 0, 0, 1, 1],
   5: ['studio', 0.002, 0.002, 0.495, 0.495],
-  6: ['studio', 0.502, 0.002, 0.495, 0.495],
+  6: ['rooms', 0.002, 0.002, 0.495, 0.495],
   7: ['busy', 503 / 1122, 4 / 1402, 615 / 1122, 299 / 1402],
-  8: ['lobby', 0, 0, 1, 1],
-  9: ['chair', 0, 0, 1, 1],
-  10: ['studio', 0.002, 0.502, 0.495, 0.495],
-  11: ['mountain', 0, 0, 1, 1],
+  8: ['rooms', 0.502, 0.002, 0.495, 0.495],
+  9: ['rooms', 0.002, 0.502, 0.495, 0.495],
+  10: ['rooms', 0.502, 0.502, 0.495, 0.495],
+  11: ['mountain', 0.576, 0, 0.424, 1],
   12: ['studio', 0.502, 0.502, 0.495, 0.495],
 }
 export function stage(refresh) {
@@ -27,8 +27,7 @@ export function stage(refresh) {
     studio: '/evolution/studio.webp',
     busy: '/evolution/clinic.webp',
     city: '/art/dawn.webp',
-    lobby: '/film/lobby.webp',
-    chair: '/film/chair.webp',
+    rooms: '/evolution/rooms.webp',
     mountain: '/film/mountain.webp',
   })) {
     const img = (images[id] = new Image())
@@ -40,9 +39,9 @@ export function stage(refresh) {
     const [id, sx, sy, sw, sh] = shots[i],
       photo = images[id]
     if (!photo.naturalWidth) return false
-    const square = id === 'studio',
+    const square = id === 'studio' || id === 'rooms' || i === 11,
       hero = i === 0
-    const ratio = (photo.naturalWidth * sw) / (photo.naturalHeight * sh)
+    const ratio = i === 11 ? 1.5 : (photo.naturalWidth * sw) / (photo.naturalHeight * sh)
     const zoom = 1 + 0.08 * t + 0.18 * s(t, 0.09, 0.56) + 0.07 * (1 - s(t, -0.42, 0))
     const base = hero
       ? mobile
@@ -53,19 +52,9 @@ export function stage(refresh) {
         : Math.min(h, w * (square ? 0.65 : i === 9 ? 0.51 : 0.465))
     const height = base * zoom,
       width = height * ratio
-    const anchor = hero
-      ? 0.72
-      : i === 9
-        ? 0.656
-        : i === 8
-          ? 0.45
-          : i === 11
-            ? 0.437
-            : i === 7
-              ? 0.423
-              : 0.5
+    const anchor = hero ? 0.72 : i === 7 ? 0.423 : 0.5
     const x =
-      (mobile ? 0.5 : hero ? 0.715 : i === 5 ? 0.665 : 0.699) * w -
+      (mobile ? 0.5 : hero ? 0.715 : i === 5 ? 0.665 : square ? 0.661 : 0.699) * w -
       width * anchor +
       base * 0.054 * t
     const y = (mobile ? (hero ? 0.304 : 0.316) : 0.505) * h - height * 0.5
@@ -95,13 +84,13 @@ export function stage(refresh) {
       c.save()
       c.strokeStyle = '#8bfff4b5'
       c.lineWidth = 1
-      const u = mobile ? 0.04 : 0.467
-      c.strokeRect(w * u, y + height * 0.078, w * (0.96 - u), height * 0.824)
+      const u = x + width * 0.491
+      c.strokeRect(u, y + height * 0.078, width * 0.454, height * 0.824)
       c.fillStyle = '#072326dd'
-      c.fillRect(w * u, y + height * 0.078, 129, 26)
+      c.fillRect(u, y + height * 0.078, 108, 24)
       c.fillStyle = '#96fff3'
       c.font = '10px monospace'
-      c.fillText('●  REMOTE LINK', w * u + 12, y + height * 0.078 + 16)
+      c.fillText('●  REMOTE LINK', u + 12, y + height * 0.078 + 16)
       c.restore()
     }
     const fade = (a, b, stops) => {

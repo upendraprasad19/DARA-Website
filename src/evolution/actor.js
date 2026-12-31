@@ -1,3 +1,4 @@
+import { partner } from './partner.js'
 import { actuator } from '../robotics/motor.js'
 import * as T from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
@@ -56,7 +57,7 @@ export function actor(refresh) {
   const drive = actuator(true)
   scene.add(drive.assembly)
   function fit(w, h) {
-    const d = Math.min(devicePixelRatio, 1.45, Math.sqrt(1150000 / (w * h)))
+    const d = Math.min(devicePixelRatio, 2, Math.sqrt(2120000 / (w * h)))
     if (canvas.width !== Math.floor(d * w) || canvas.height !== Math.floor(d * h))
       renderer.setSize(Math.floor(w * d), Math.floor(h * d), false)
   }
@@ -67,13 +68,22 @@ export function actor(refresh) {
   const face = new T.TextureLoader().load('/evolution/portrait.webp', refresh)
   portrait(neck, face)
   const collar = new T.Mesh(
-    new T.CylinderGeometry(0.34, 0.43, 0.68, 40),
+    new T.CylinderGeometry(0.335, 0.359, 0.71, 40),
     new T.MeshStandardMaterial({ color: 0x23282c, metalness: 0.6 }),
   )
-  collar.position.y = 0.94
+  collar.position.set(0, 1.06, -0.052)
   root.add(collar)
+  for (let n = 0; n < 4; n++) {
+    const ring = new T.Mesh(
+      new T.CylinderGeometry(0.362 - 0.004 * n, 0.364 - 0.004 * n, 0.023, 56),
+      new T.MeshStandardMaterial({ color: 0x090e16, metalness: 0.7, roughness: 0.38 }),
+    )
+    ring.position.set(0, 0.945 + n * 0.072, -0.052)
+    root.add(ring)
+  }
   const tray = instruments()
   root.add(tray)
+  const human = partner(scene)
   const take = handover(scene, tray.children[0])
   scene.add(root)
   for (const [color, power, x, y, z] of [
@@ -135,7 +145,7 @@ export function actor(refresh) {
     }
     if (i === 0) {
       root.rotation.y = -0.67 + 0.58 * s(t, 0, 0.43)
-      neck.rotation.set(0.025 - 0.084 * turn, 0.34 - 0.05 * turn, -0.065 + 0.09 * turn)
+      neck.rotation.set(0.025 - 0.084 * turn, 0.43 - 0.31 * turn, -0.065 + 0.09 * turn)
     } else if (i === 5) {
       root.rotation.y = -0.91 + 0.97 * u
       neck.rotation.y = 0.41 * (1 - u)
@@ -154,7 +164,7 @@ export function actor(refresh) {
     } else if (i === 8) {
       root.rotation.y = -0.52 - 0.37 * u
       neck.rotation.set(-0.03 + 0.26 * nod, 0.24, -0.058 * lift)
-      liftArm(0, lift, 0.33 * Math.sin(t * 23) * lift)
+      liftArm(0, band(t, -0.19, 0.025, 0.18, 0.4), 0.33 * Math.sin(t * 23) * lift)
     } else if (i === 10) {
       root.rotation.y = -0.5 - 0.29 * turn
       neck.rotation.set(0.28 + 0.23 * turn, 0.17, 0.08 * lift)
@@ -167,7 +177,7 @@ export function actor(refresh) {
       arms[1].rotation.x = -0.17 - 0.91 * u
       elbows[1].rotation.x = -1 - 0.62 * lift
       wrists[1].rotation.x = 0.25 + 0.43 * u
-      liftArm(0, 0.42 * turn, 0)
+      liftArm(0, 0.31 + 0.65 * u, 0.15 * Math.sin(5 * u))
     } else if (i === 12) {
       const meet = s(t, -0.42, 0)
       root.rotation.y = -0.43 + 0.65 * meet
@@ -187,14 +197,14 @@ export function actor(refresh) {
     const { x, y, width, height } = rect
     const approach = s(t, -0.51, 0.19)
     const [cx, cy, k] = {
-      0: [0.72, 1.06, 0.361],
+      0: [0.72, 1.11, 0.33],
       5: [mix(0.8, 0.59, approach), 0.39, 0.072],
-      6: [0.757, 0.45, 0.115],
+      6: [0.713, 0.437, 0.11],
       7: [mix(1.08, 0.66, s(t, -0.09, 0.43)), 0.39, 0.115],
-      8: [mix(0.76, 0.598, approach), 0.38, 0.074],
-      9: [mix(0.837, 0.812, approach), 0.368, 0.103],
-      10: [0.775, 0.435, 0.115],
-      11: [0.568, 0.396, 0.094],
+      8: [mix(0.85, 0.678, approach), 0.38, 0.078],
+      9: [mix(0.759, 0.722, approach), 0.402, 0.107],
+      10: [0.709, 0.406, 0.111],
+      11: [0.721, 0.396, 0.1],
       12: [0.505, 0.433, 0.11],
     }[i]
     const scale = height * k
@@ -221,7 +231,7 @@ export function actor(refresh) {
       ctx.fillRect(-1, -1, 2, 2)
       ctx.restore()
     }
-    take(i, t)
+    human.move(i, t, take(i, t), wrists[0])
     renderer.render(scene, cam)
     ctx.drawImage(canvas, 0, 0, w, h)
     return true
@@ -230,6 +240,7 @@ export function actor(refresh) {
   // physical mechanism on DARA, without putting her in the archival scene.
   function insert(ctx, i, t, w, h) {
     fit(w, h)
+    human.hide()
     const p = s(t, 0.235, 0.785)
     root.visible = i !== 9
     drive.assembly.visible = i === 9

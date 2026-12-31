@@ -6,8 +6,7 @@ import { smooth as s } from '../config/story.js'
 export function handover(scene, mirror) {
   const hand = new T.Group()
   scene.add(hand)
-  const glove = new T.MeshStandardMaterial({ color: 0x72b8e9, roughness: 0.64 })
-  const sleeve = new T.MeshStandardMaterial({ color: 0x093844, roughness: 0.84 })
+  const glove = new T.MeshStandardMaterial({ color: 0x5284b2, roughness: 0.64 })
   function segment(parent, from, to, start, end, material = glove) {
     const a = new T.Vector3(...from),
       b = new T.Vector3(...to)
@@ -17,21 +16,6 @@ export function handover(scene, mirror) {
     const tip = new T.Mesh(new T.SphereGeometry(end, 16, 12), material)
     tip.position.copy(b)
     parent.add(bone, tip)
-  }
-  const sleeveProfile = [
-    [-3.85, -4.5, 3.6, 0.56],
-    [-2.75, -2.29, 2.23, 0.49],
-    [-2.38, -1.64, 1.84, 0.425],
-    [-2.36, -1.53, 1.79, 0.448],
-    [-2.27, -1.42, 1.72, 0.397],
-    [-2.1, -1.18, 1.54, 0.399],
-    [-1.69, -0.44, 1.03, 0.31],
-    [-1.56, -0.15, 0.81, 0.29],
-  ]
-  for (let j = 1; j < sleeveProfile.length; j++) {
-    const a = sleeveProfile[j - 1],
-      b = sleeveProfile[j]
-    segment(hand, a, b, a[3], b[3], sleeve)
   }
   segment(hand, [-1.62, -0.22, 0.89], [-1.22, 0.22, 0.35], 0.285, 0.197)
   const palm = new T.Mesh(new T.SphereGeometry(1, 32, 18), glove)
@@ -59,22 +43,23 @@ export function handover(scene, mirror) {
   return (i, t) => {
     mirror.position.set(0, 0, 0)
     mirror.rotation.set(0, 0, 0)
-    hand.visible = i === 9 && t > -0.075
+    hand.visible = i === 9
     if (!hand.visible) return
-    const reach = s(t, -0.075, 0.157),
+    const reach = s(t, -0.26, 0.157),
       grip = s(t, 0.117, 0.199),
       lift = s(t, 0.199, 0.38)
     mirror.position.set(-0.68 * lift, 1.17 * lift, 0.71 * lift)
     mirror.rotation.set(0, 0.43 * lift, 0.39 * lift)
     hand.position.copy(mirror.localToWorld(new T.Vector3(-0.56, 0.1, -0.4)))
-    hand.position.x -= 1.8 * (1 - reach)
-    hand.position.y -= 5.8 * (1 - reach)
-    hand.position.z += 1.92 * (1 - reach)
+    hand.position.x -= 1.04 * (1 - reach)
+    hand.position.y -= 0.64 * (1 - reach)
+    hand.position.z += 0.57 * (1 - reach)
     hand.rotation.z = -0.11 + 0.11 * grip + 0.18 * lift
     fingers.forEach((finger, j) => {
       finger.rotation.z = 0.34 * (1 - grip) - j * 0.21
       finger.rotation.y = -j * 0.04
     })
     thumb.rotation.z = -0.28 * (1 - grip)
+    return hand.localToWorld(new T.Vector3(-1.62, -0.22, 0.89))
   }
 }
