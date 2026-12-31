@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/server.js --dev",
-    "build": "vite build",
+    "build": "vite build && vite build --config vite.evolution.js",
     "start": "node scripts/server.js",
     "lint": "eslint .",
     "format": "prettier --write .",

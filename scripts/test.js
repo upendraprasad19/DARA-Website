@@ -16,7 +16,7 @@ try {
   ])
   const suites = process.argv.includes('--motion')
     ? ['performance/pace-test', 'performance/scrub-test']
-    : ['e2e/check', 'e2e/flows']
+    : ['e2e/check', 'e2e/flows', 'e2e/evolution']
   for (const suite of suites) {
     const child = spawn(process.execPath, ['tests/' + suite + '.js'], { env, stdio: 'inherit' })
     const [code] = await once(child, 'exit')

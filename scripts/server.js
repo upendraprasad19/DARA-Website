@@ -81,6 +81,8 @@ const server = http.createServer(async (req, res) => {
       )
       return res.end('{"saved":true}')
     }
+    if (/^\/evolution\/?(?:\?|$)/.test(req.url))
+      req.url = req.url.replace(/^\/evolution\/?/, '/evolution.html')
     if (dev) return vite.middlewares(req, res)
     const url = new URL(req.url, 'http://localhost').pathname
     const file = path.resolve(root, 'dist', '.' + (url === '/' ? '/index.html' : url))

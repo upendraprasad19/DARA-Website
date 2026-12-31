@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#06191d" />
+    <title>The Evolution of Care — DARA 01 · Dentara Robotics</title>
+    <link rel="icon" href="/icons/mark.svg" />
+    <link rel="preload" href="/evolution/hero.webp" as="image" />
+    <link rel="stylesheet" href="/src/evolution/style.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <defs>
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+        <symbol id="play" viewBox="0 0 24 24">
+          <path fill="currentColor" stroke="none" d="M6 4v16l14-8Z" />
+        </symbol>
+        <symbol id="pause" viewBox="0 0 24 24">
+          <path stroke-width="4" d="M8 5v14M16 5v14" />
+        </symbol>
+      </defs>
+    </svg>
+    <main id="film" data-scene="1">
+      <canvas aria-hidden="true"></canvas>
+      <header>
+        <button class="brand" aria-label="Dentara Robotics, return to opening"
+          ><img src="/icons/mark.svg" alt="" /><b>DENTARA<small>ROBOTICS</small></b></button
+        >
+        <nav>
+          <button id="sound" aria-label="Sound" aria-pressed="false"
+            ><i><b></b><b></b><b></b><b></b><b></b></i><span>Tap sound</span></button
+          >
+          <button id="menu" aria-haspopup="dialog"><span>Scenes</span><i></i></button> </nav
+      ></header>
+      <article
+        ><div id="kicker"></div><h1></h1><p></p>
+        <div id="actions"
+          ><button id="start"
+            ><span>Explore the story</span><svg><use href="#arrow" /></svg
+          ></button>
+          <button data-kind="clinic">For clinics ↗</button
+          ><button data-kind="supplier">For suppliers ↗</button></div
+        >
+      </article>
+      <div id="subtitle" aria-live="polite"></div>
+      <footer>
+        <button id="tour"
+          ><svg><use href="#play" /></svg><span>Guided tour</span></button
+        >
+        <div id="rail"
+          ><span id="current">01</span
+          ><div
+            id="track"
+            role="slider"
+            tabindex="0"
+            aria-label="Story position"
+            aria-valuemin="1"
+            aria-valuemax="13"
+          ></div
+          ><span>13</span></div
+        >
+        <div class="arrows"
+          ><button id="prev" aria-label="Previous scene"
+            ><svg><use href="#arrow" /></svg></button
+          ><button id="next" aria-label="Next scene"
+            ><svg><use href="#arrow" /></svg></button
+        ></div>
+      </footer>
+    </main>
+    <dialog aria-labelledby="panelTitle"
+      ><div class="panel"
+        ><button id="close" aria-label="Close">×</button><div id="panelTitle"></div
+        ><div id="contents"></div></div
+    ></dialog>
+    <audio id="music" src="/audio/atmosphere.mp3" playsinline preload="none" loop></audio>
+    <script type="module" src="/src/evolution/main.js"></script> </body
+></html>

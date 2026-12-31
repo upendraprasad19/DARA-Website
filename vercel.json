@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/evolution", "destination": "/evolution.html" }]
+}
