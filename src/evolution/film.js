@@ -1,3 +1,6 @@
+import { inserts } from './inserts.js'
+import { stage } from './stage.js'
+import { cut } from './cuts.js'
 // Source windows exclude the printed storyboard captions. Last pair tracks the
 // point of interest that the camera flies through on the way to the next shot.
 const frames = [
@@ -24,6 +27,8 @@ export function smooth(x, a, b) {
 }
 
 export function film(canvas, update) {
+  const live = stage(update),
+    insert = inserts()
   const c = canvas.getContext('2d', { alpha: false })
   const sources = {}
   for (const id of ['hero', 'origins', 'clinic', 'people', 'dara', 'cassette']) {
@@ -185,6 +190,8 @@ export function film(canvas, update) {
       : null
   }
   function shot(ctx, i, t) {
+    const point3 = live(ctx, i, t, w, h, mobile)
+    if (point3) return point3
     const point = plate(ctx, i, t)
     if (i === 0 && t > 0.22 && t < 0.78) {
       plate(g, i, t - 0.35, ['origins', 3, 3, 681, 326, 0.52, 0.5])
@@ -253,56 +260,37 @@ export function film(canvas, update) {
   function draw(pos, still) {
     const i = Math.floor(pos),
       t = pos - i
-    const [px, py] = shot(c, i, t)
-    const pass = smooth(t, 0.3, 0.78)
-    const glow = Math.sin(pass * Math.PI)
-    const x = mix(px, w * 0.58, pass),
-      y = mix(py, h * (mobile ? 0.32 : 0.46), pass)
+    const pass = smooth(t, 0.32, 0.73)
+    const incoming = () => {
+      if (i === 8 && t < 0.76 && cassette()) plate(g, 9, t - 1, cassette())
+      else shot(g, i + 1, t - 1)
+    }
+    if (pass < 1) shot(c, i, t)
     if (pass > 0 && i < 12) {
-      const j = i + 1
-      if (j === 9) plate(g, j, t - 1, cassette())
-      else shot(g, j, t - 1)
-      if (pass < 1) {
-        const size = Math.hypot(w, h)
-        const circle = [0, 2, 4, 6, 10].includes(i)
-        const r = (pass + 0.0001) * size * 1.32
-        const mask = circle
-          ? g.createRadialGradient(x, y, 0, x, y, r)
-          : g.createLinearGradient(0, 0, w, h * 0.21)
-        const p = circle ? 1 : 1.7 * pass - 0.35
-        mask.addColorStop(clamp(p - (circle ? 0.83 : 0.35)), '#000')
-        mask.addColorStop(clamp(p + (circle ? 0 : 0.35)), '#0000')
-        g.globalCompositeOperation = 'destination-in'
-        g.fillStyle = mask
-        g.fillRect(0, 0, w, h)
-        g.globalCompositeOperation = 'source-over'
-      }
-      // Resolve the soft edge before releasing the incoming plate.
-      composite()
-      if (pass > 0.72 && pass < 1) {
-        if (j === 9) plate(g, j, t - 1, cassette())
-        else shot(g, j, t - 1)
-        composite(smooth(pass, 0.72, 1))
-      }
-      // The closed cassette gives way to the prepared tray before chapter 10.
-      if (j === 9 && t > 0.7) {
-        shot(g, j, t - 1)
-        composite(smooth(t, 0.7, 0.95))
-      }
-      if (glow > 0.02) {
-        const light = c.createRadialGradient(x, y, 0, x, y, Math.max(w, h) * 0.57)
-        light.addColorStop(0, [1, 4, 11].includes(i) ? '#ffdc9dc9' : '#93ffff70')
-        light.addColorStop(1, '#72e5ff00')
-        c.globalAlpha = glow
-        c.fillStyle = light
-        c.fillRect(0, 0, w, h)
-        c.globalAlpha = 1
+      incoming()
+      if (pass === 1) composite()
+      else cut(c, layer, i, t, w, h)
+      if (i === 8 && t >= 0.73 && t < 0.92) {
+        // Cut on the gloved hand as the closed cassette leaves the shot.
+        if (t < 0.76) shot(g, 9, t - 1)
+        else if (cassette()) plate(c, 9, t - 1, cassette())
+        c.save()
+        c.beginPath()
+        const k = smooth(t, 0.73, 0.92)
+        c.rect(0, h * (1 - k), w, h * k)
+        c.clip()
+        composite()
+        c.restore()
       }
     }
+    canvas.dataset.renderer = live.ready() ? 'webgl2' : 'illustrated'
     if (!still) {
-      // The lens rings pass in front of the camera at the eye, visor, lamp and mirror.
-      if ([0, 2, 4, 6, 10].includes(i) && glow > 0.01) lens(x, y, pass, glow, i === 4)
-      depth(pos, glow, mix(w * 0.57, x, glow), mix(h * 0.43, y, glow))
+      insert(c, i, t, w, h)
+      live.insert(c, i, t, w, h)
+      const glow = Math.sin(pass * Math.PI)
+      if ([0, 4, 6, 10].includes(i) && glow > 0.01)
+        lens(w * (mobile ? 0.5 : 0.66), h * (mobile ? 0.32 : 0.45), pass, glow, i === 4)
+      depth(pos, glow, w * 0.57, h * 0.43)
     }
   }
   return { draw, size }
